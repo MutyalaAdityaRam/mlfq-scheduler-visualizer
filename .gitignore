@@ -1,0 +1,18 @@
+# Build & dependency artifacts
+target/
+node_modules/
+dist/
+.tools/
+
+# Logs
+*.log
+
+# Compiled C binaries & objects
+*.exe
+*.o
+*.out
+*.class
+
+# OS / Editor
+.DS_Store
+Thumbs.db

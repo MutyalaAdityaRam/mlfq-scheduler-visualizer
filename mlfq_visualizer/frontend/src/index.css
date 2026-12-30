@@ -1,0 +1,249 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #020617;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #020617;
+  color: #e2e8f0;
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pulseCurrent {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 rgba(34, 211, 238, 0),
+      0 0 0 rgba(56, 189, 248, 0);
+  }
+  50% {
+    box-shadow:
+      0 0 18px rgba(34, 211, 238, 0.25),
+      0 0 38px rgba(56, 189, 248, 0.16);
+  }
+}
+
+@keyframes wireCurrent {
+  from {
+    stroke-dashoffset: 32;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes schedulerPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 0 rgba(34, 211, 238, 0));
+  }
+  50% {
+    transform: scale(1.06);
+    filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.35));
+  }
+}
+
+@keyframes gearOrbit {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(18deg) scale(1.08);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+.cpu-chip:hover {
+  animation-play-state: running !important;
+}
+
+.cpu-chip-active {
+  animation-play-state: running !important;
+}
+
+.cpu-chip:hover .cpu-wire-icon {
+  color: rgb(103 232 249);
+  filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.5));
+}
+
+.cpu-chip-active .cpu-wire-icon {
+  color: rgb(103 232 249);
+  filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.5));
+}
+
+.cpu-chip:hover .cpu-wire-icon * {
+  stroke-dasharray: 6 8;
+  stroke-dashoffset: 32;
+  animation: wireCurrent 1.1s linear infinite;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cpu-chip-active .cpu-wire-icon * {
+  stroke-dasharray: 6 8;
+  stroke-dashoffset: 32;
+  animation: wireCurrent 1.1s linear infinite;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.brand-chip {
+  animation: schedulerPulse 2.4s ease-in-out infinite;
+}
+
+.brand-chip * {
+  stroke-dasharray: 6 8;
+  stroke-dashoffset: 32;
+  animation: wireCurrent 2s linear infinite;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.settings-gear {
+  transition: transform 0.3s ease, filter 0.3s ease, color 0.3s ease;
+}
+
+.queue-config-button:hover .settings-gear {
+  animation: gearOrbit 0.9s ease-in-out infinite;
+  color: rgb(103 232 249);
+  filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.35));
+}
+
+@keyframes monitorSignal {
+  0%,
+  100% {
+    transform: translateX(0);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateX(3px);
+    opacity: 1;
+  }
+}
+
+.monitor-link {
+  transition: color 0.3s ease, filter 0.3s ease, transform 0.3s ease;
+}
+
+.monitor-link:hover {
+  color: rgb(226 232 240);
+  transform: translateY(-1px);
+}
+
+.monitor-link:hover .monitor-icon,
+.monitor-link-active .monitor-icon {
+  color: rgb(103 232 249);
+  filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.35));
+  animation: monitorSignal 1.1s ease-in-out infinite;
+}
+
+.window-dot {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+  cursor: pointer;
+}
+
+.window-dot:hover {
+  transform: scale(1.15);
+}
+
+.window-dot-red:hover {
+  box-shadow: 0 0 14px rgba(248, 113, 113, 0.45);
+}
+
+.window-dot-amber:hover {
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.45);
+}
+
+.window-dot-green:hover {
+  box-shadow: 0 0 14px rgba(74, 222, 128, 0.45);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@layer components {
+  .glass-card {
+    @apply rounded-3xl border border-white/10 bg-slate-900/50 backdrop-blur-2xl shadow-glass;
+  }
+
+  .section-card {
+    @apply glass-card p-6 md:p-8;
+    min-width: 0;
+  }
+
+  .table-shell {
+    @apply relative overflow-auto rounded-2xl border border-white/10 bg-slate-950/70;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    will-change: transform;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  .table-shell::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+  }
+
+  .table-shell::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .table-shell::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+  }
+
+  .table-shell::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.32);
+  }
+
+  .metric-tile {
+    @apply glass-card p-5 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/25;
+  }
+
+  .metric-label {
+    @apply text-xs uppercase tracking-[0.25em] text-slate-400;
+  }
+
+  .metric-value {
+    @apply mt-3 text-3xl font-semibold text-white;
+  }
+
+  .action-pill {
+    @apply inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm font-medium text-slate-200 transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-400/30 hover:bg-white/10;
+  }
+
+  .action-pill-active {
+    @apply border-cyan-400/40 bg-cyan-500/15 text-cyan-200 shadow-neon;
+  }
+}
